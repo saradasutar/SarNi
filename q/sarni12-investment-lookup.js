@@ -144,8 +144,9 @@
       if(legacyHint)legacyHint.textContent=displayName
         ? '✓ Full company / scheme name resolved. No Analysis sign-in is required; name and symbol remain editable.'
         : 'The directory returned a symbol but no full company name. The symbol was not copied into the name field; enter the full name manually.';
+      const savedNote=item.previouslySaved?' Previously saved in your SarNi investments.':'';
       say(lookupStatus,displayName
-        ? 'Selected '+displayName+' · '+item.code+'. Name and symbol are populated and remain editable.'
+        ? 'Selected '+displayName+' · '+item.code+'. Name and symbol are populated and remain editable.'+savedNote
         : 'Selected symbol '+item.code+'. Full company name was not supplied by the lookup; enter it manually.',
         displayName?'success':'error');
       const type=String(asset.value||'').toUpperCase(),seq=++requestSeq;
