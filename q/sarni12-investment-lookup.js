@@ -201,6 +201,8 @@
           let detail=(item.code?'Code: '+item.code:'')+(item.series?' · Series: '+item.series:'')+(item.exchange?' · '+item.exchange:'');
           if(!fullName)detail+=' · Full company name unavailable';
           if(item.assetType==='MF' && item.nav!=null) detail+=' · NAV ₹'+fmt(item.nav)+(item.navDate?' · '+item.navDate:'');
+          if(item.previouslySaved) detail+=' · Previously saved in SarNi';
+          if(item.sourceLabel && !item.previouslySaved) detail+=' · '+item.sourceLabel;
           button.append(el('small',{},detail));
           button.addEventListener('click',()=>select(item));results.appendChild(button);
         });
